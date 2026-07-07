@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: competent-cori-5305b63904-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-2-backstractelb-4318da-coll-2dcbb2ec5e0a405e826287bbb1ba32d2/ # e.g. /infallible-naveen-... competent-cori-5305b63904/
+  scaleTargetRef:
+    name: competent-cori-5305b63904-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: competent-cori-5305b63904-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
